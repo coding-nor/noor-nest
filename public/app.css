@@ -322,3 +322,7 @@ footer.credit{margin-top:26px;color:var(--muted);font-size:.82rem;display:flex;j
 .deed.on{border-color:#7be0ad;opacity:.8}.deed span{font-size:1.4rem}
 @media (prefers-reduced-motion:reduce){.fall,.scene,.chestbig.pulse,.chestbar.ready{animation:none}.fall{position:static;display:inline-block;margin:6px}.fallarea{height:auto;overflow:visible}}
 .nav button{font-size:.62rem}
+
+.cue{margin:6px auto 8px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,220,150,.38);background:var(--card);text-align:center}
+.cue svg{display:block;width:100%;height:auto}.cue small{display:block;padding:4px 6px 6px;color:var(--muted);font-size:.8rem}
+.hintmean{text-align:center;font-size:1.05rem;line-height:1.4;margin:4px 10px;color:var(--ink)}

@@ -1,8 +1,8 @@
 (() => {
 'use strict';
 
-
-const AUTHORS = 'kadem nor el houda';
+/* ---------- edit this line: your name(s) for the credits ---------- */
+const AUTHORS = 'Your Name';
 
 const API = 'https://ummahapi.com/api/quran/surah/';
 /* Optional: an EveryAyah folder name for a different reciter (for example a kids-repeat recitation).
@@ -78,7 +78,7 @@ en:{dir:'ltr',appName:'Noor Nest',nHome:'Home',nLearn:'Learn',nReview:'Review',n
   resultGreat:'Wonderful!',resultGood:'Nice try!',resultAgain:'Let’s practice again',again:'Try again',cont:'Continue',starsEarned:'+{n} stars',grew:'Noor grew!',
   nextAyah:'Next ayah',toMap:'Back to the map',
   reviewTitle:'Review time',reviewAsk:'Which ayah does this picture remind you of?',reviewEmpty:'Nothing to review right now. Noor is happy!',
-  hint:'Show the first word',show:'Show the ayah',rEasy:'Easy',rAlmost:'Almost',rAgain:'Again',reviewDone:'All done! Noor is wide awake.',
+  hint:'Give me a hint',hintMeaning:'Meaning hint',hintFirst:'Show the first word',hintTwo:'Show two words',cueCap:'Picture clue',show:'Show the ayah',rEasy:'Easy',rAlmost:'Almost',rAgain:'Again',reviewDone:'All done! Noor is wide awake.',
   gateQ:'For grown-ups: what is {a} + {b}?',gateGo:'Open',gateBad:'Not quite. Try again.',
   pSound:'Sounds',pMic:'Listen with the microphone',pMicNote:'Uses your browser’s speech recognition. In Chrome the audio is sent to Google to be turned into text. Keep it off if you prefer.',
   pAi:'AI pictures',pAiNote:'Pictures are drawn by an online AI service from a short scene description. No names or personal data are sent. Turn off for simple built-in pictures.',
@@ -116,7 +116,7 @@ fr:{dir:'ltr',appName:'Noor Nest',nHome:'Accueil',nLearn:'Apprendre',nReview:'R�
   resultGreat:'Magnifique !',resultGood:'Bien essayé !',resultAgain:'On s’entraîne encore',again:'Réessayer',cont:'Continuer',starsEarned:'+{n} étoiles',grew:'Noor a grandi !',
   nextAyah:'Ayah suivant',toMap:'Retour à la carte',
   reviewTitle:'C’est l’heure de réviser',reviewAsk:'À quel ayah cette image te fait-elle penser ?',reviewEmpty:'Rien à réviser pour l’instant. Noor est content !',
-  hint:'Montrer le premier mot',show:'Montrer l’ayah',rEasy:'Facile',rAlmost:'Presque',rAgain:'Encore',reviewDone:'Terminé ! Noor est bien réveillé.',
+  hint:'Donne-moi un indice',hintMeaning:'Indice : le sens',hintFirst:'Montrer le premier mot',hintTwo:'Montrer deux mots',cueCap:'Image-indice',show:'Montrer l’ayah',rEasy:'Facile',rAlmost:'Presque',rAgain:'Encore',reviewDone:'Terminé ! Noor est bien réveillé.',
   gateQ:'Pour les adultes : combien font {a} + {b} ?',gateGo:'Ouvrir',gateBad:'Pas tout à fait. Réessayez.',
   pSound:'Sons',pMic:'Écoute par micro',pMicNote:'Utilise la reconnaissance vocale du navigateur. Dans Chrome, l’audio est envoyé à Google pour être converti en texte. Laissez désactivé si vous préférez.',
   pAi:'Images IA',pAiNote:'Les images sont dessinées par un service d’IA en ligne à partir d’une courte description de scène. Aucun nom ni donnée personnelle n’est envoyé. Désactivez pour des images simples intégrées.',
@@ -154,7 +154,7 @@ ar:{dir:'rtl',appName:'عُشّ نور',nHome:'الرئيسية',nLearn:'تعل�
   resultGreat:'ممتاز!',resultGood:'محاولة جميلة!',resultAgain:'لنتدرّب مرة أخرى',again:'أعد المحاولة',cont:'متابعة',starsEarned:'+{n} نجوم',grew:'كبر نور!',
   nextAyah:'الآية التالية',toMap:'العودة إلى الخريطة',
   reviewTitle:'وقت المراجعة',reviewAsk:'أي آية تذكّرك بها هذه الصورة؟',reviewEmpty:'لا شيء للمراجعة الآن. نور سعيد!',
-  hint:'أظهر الكلمة الأولى',show:'أظهر الآية',rEasy:'سهل',rAlmost:'تقريبًا',rAgain:'مرة أخرى',reviewDone:'انتهينا! نور مستيقظ تمامًا.',
+  hint:'أعطني تلميحاً',hintMeaning:'تلميح: المعنى',hintFirst:'أظهر الكلمة الأولى',hintTwo:'أظهر كلمتين',cueCap:'صورة تذكير',show:'أظهر الآية',rEasy:'سهل',rAlmost:'تقريبًا',rAgain:'مرة أخرى',reviewDone:'انتهينا! نور مستيقظ تمامًا.',
   gateQ:'للكبار: كم يساوي {a} + {b}؟',gateGo:'فتح',gateBad:'ليس تمامًا. حاول مرة أخرى.',
   pSound:'الأصوات',pMic:'الاستماع بالميكروفون',pMicNote:'يستخدم ميزة التعرف على الكلام في المتصفح. في كروم يُرسل الصوت إلى جوجل لتحويله إلى نص. اتركه مغلقًا إن شئت.',
   pAi:'صور الذكاء الاصطناعي',pAiNote:'تُرسم الصور بواسطة خدمة ذكاء اصطناعي عبر الإنترنت من وصف قصير للمشهد. لا تُرسل أي أسماء أو بيانات شخصية. أوقفها لاستخدام صور بسيطة مدمجة.',
@@ -464,6 +464,8 @@ function sceneSVG(m, seed) {
   }
   return '<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Picture">' + b + '</svg>';
 }
+
+const cueHTML = (s, a, w) => '<div class="cue" style="max-width:' + (w || 190) + 'px">' + sceneSVG(sceneFor(s, a), s * 31 + a) + '<small>' + esc(INFO[s].en) + ' · ' + a + '</small></div>';
 
 /* ---------- the reading kid ---------- */
 const ar9 = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -1309,7 +1311,7 @@ function renderLesson() {
   stopAudio();
   const sn = stepOf(L), head = headHTML(dotsFor(L), INFO[L.s].en + ' · ' + L.a);
   if (sn === 'look') {
-    showOv(head + '<p class="stepcap">' + esc(t('step1')) + '</p>' + stageHTML(L.s, L.a, { w: L.big ? 320 : 340, tap: 'llisten', v, open: true }) +
+    showOv(head + '<p class="stepcap">' + esc(t('step1')) + '</p>' + stageHTML(L.s, L.a, { w: L.big ? 320 : 340, tap: 'llisten', v, open: true }) + '<p class="stepcap" style="margin:6px 0 0;font-size:.95rem">' + esc(t('cueCap')) + '</p>' + cueHTML(L.s, L.a, 150) +
       (v.tl ? '<p class="tl">' + esc(v.tl) + '</p>' : '') + (L.big && v.tr ? '<p class="tr">' + esc(v.tr) + '</p>' : '') +
       '<p class="hintline">' + esc(t('kidHint')) + '</p>' +
       '<div class="row"><button class="btn alt pulse" data-act="llisten" id="lis">' + esc(t('listen')) + '</button></div>' +
@@ -1418,11 +1420,11 @@ async function reviewCard() {
   stopAudio();
   const words = wordsOf(v);
   const dots = R.queue.map((k, i) => '<i class="dot ' + (i < R.i ? 'done' : i === R.i ? 'on' : '') + '" style="width:' + Math.max(8, Math.floor(200 / R.queue.length)) + 'px"></i>').join('');
-  showOv(headHTML(dots, INFO[c.s].en + ' · ' + c.a) + '<div class="petmini" id="pm">' + petSVG(Math.max(2, stageNow()), 'idle') + '</div><p class="stepcap">' + esc(t('reviewAsk')) + '</p>' + stageHTML(c.s, c.a, { w: 280 }) +
-    '<div class="hintword ar" id="hw"></div>' +
-    '<div class="row"><button class="btn ghost small" data-act="rhint">' + esc(t('hint')) + '</button></div>' +
+  showOv(headHTML(dots, INFO[c.s].en + ' · ' + c.a) + '<div class="petmini" id="pm" style="width:90px;margin:0 auto">' + petSVG(Math.max(2, stageNow()), 'idle') + '</div><p class="stepcap" style="margin:4px 0">' + esc(t('reviewAsk')) + '</p>' + cueHTML(c.s, c.a, 150) + stageHTML(c.s, c.a, { w: 190 }) +
+    '<div class="hintmean" id="hm"></div><div class="hintword ar" id="hw"></div>' +
+    '<div class="row"><button class="btn ghost small" data-act="rhint" id="hbtn">💡 ' + esc(t('hintMeaning')) + '</button></div>' +
     '<div id="recbox"></div><div id="rinfo"></div>');
-  review.words = words; review.v = v;
+  review.words = words; review.v = v; review.hl = 0;
   rec = mountRecite($('#recbox'), {
     words, key: c.s + ':' + c.a, showWords: false, cover: false, manual: 'faces', mode: 'review', petRoot: $('#pm'),
     onReveal: () => { revealAnswer(v); },
@@ -1553,7 +1555,15 @@ document.addEventListener('click', e => {
     case 'lnext': lesson.step++; renderLesson(); break;
     case 'fly': flyTap(el); break;
     case 'lnextayah': openLesson(lesson.s, lesson.a + 1); break;
-    case 'rhint': { const hw = $('#hw'); if (hw && review && review.words) hw.textContent = review.words[0]; break; }
+    case 'rhint': {
+      const hw = $('#hw'), hm = $('#hm'), hb = $('#hbtn'); if (!hw || !hm || !review || !review.words) break;
+      review.hl = (review.hl || 0) + 1;
+      if (review.hl === 1) { hm.textContent = (review.v && review.v.tr) || ''; if (!hm.textContent) review.hl = 2; }
+      if (review.hl === 2) { hw.textContent = review.words[0]; if (hb) hb.textContent = '💡 ' + t('hintTwo'); }
+      else if (review.hl === 1) { if (hb) hb.textContent = '💡 ' + t('hintFirst'); }
+      else if (review.hl >= 3) { hw.textContent = review.words.slice(0, 2).join(' '); if (hb) hb.disabled = true; }
+      break;
+    }
     case 'gatego': {
       const val = parseInt(($('#gate-in') || {}).value, 10);
       if (gate && val === gate.a + gate.b) { gateOK = true; gate = null; } else if (gate) { gate.bad = true; gate.a = Math.floor(rnd(11, 30)); gate.b = Math.floor(rnd(11, 30)); }
