@@ -28,7 +28,7 @@ window.FUN_CAT = {
 window.FUN_TXT = {
   en: {
     ui: {
-      nStories: 'Stories', nPlay: 'Play', storiesTitle: 'Stories of the prophets', storiesSub: 'Short stories from the Quran. Tap one and Noor reads it to you.',
+      nStories: 'Stories', nPlay: 'Play', voiceTitle: 'Narrator voice', voiceNote: 'Pick the voice that sounds best on this phone. Voices marked Natural or Google usually sound most human.', voiceNone: 'This device has no voice for this language. Try Microsoft Edge (Windows) or Chrome on Android, which include better voices.', voiceAuto: 'Automatic (best guess)', storiesTitle: 'Stories of the prophets', storiesSub: 'Short stories from the Quran. Tap one and Noor reads it to you.',
       read: 'Read', page: 'Page {i} of {n}', next: 'Next', back: 'Back', end: 'The end', learn: 'What we learn', finish: 'Finish', again: 'Read again', storyDone: 'Story finished! +{n} ⭐', source: 'From the Quran',
       peace: 'Prophets are never drawn, out of respect. Peace be upon them all.',
       playTitle: 'Play and collect', cCatch: 'Word catch', cCatchD: 'Tap the falling words in the right order', cMemo: 'Memory match', cMemoD: 'Match each picture with its name',
@@ -87,7 +87,7 @@ window.FUN_TXT = {
   },
   fr: {
     ui: {
-      nStories: 'Histoires', nPlay: 'Jouer', storiesTitle: 'Histoires des prophètes', storiesSub: 'Courtes histoires du Coran. Touche-en une et Noor te la lit.',
+      nStories: 'Histoires', nPlay: 'Jouer', voiceTitle: 'Voix du narrateur', voiceNote: 'Choisis la voix qui sonne le mieux sur ce téléphone. Les voix Natural ou Google sonnent souvent le plus naturellement.', voiceNone: 'Cet appareil n\'a pas de voix pour cette langue. Essaie Microsoft Edge (Windows) ou Chrome sur Android, qui ont de meilleures voix.', voiceAuto: 'Automatique (meilleur choix)', storiesTitle: 'Histoires des prophètes', storiesSub: 'Courtes histoires du Coran. Touche-en une et Noor te la lit.',
       read: 'Lire', page: 'Page {i} sur {n}', next: 'Suivant', back: 'Retour', end: 'Fin', learn: 'Ce que l\'on retient', finish: 'Terminer', again: 'Relire', storyDone: 'Histoire terminée ! +{n} ⭐', source: 'Tiré du Coran',
       peace: 'Par respect, les prophètes ne sont jamais dessinés. Que la paix soit sur eux tous.',
       playTitle: 'Jouer et collectionner', cCatch: 'Attrape-mots', cCatchD: 'Touche les mots qui tombent dans le bon ordre', cMemo: 'Jeu de mémoire', cMemoD: 'Associe chaque image à son nom',
@@ -146,7 +146,7 @@ window.FUN_TXT = {
   },
   ar: {
     ui: {
-      nStories: 'قصص', nPlay: 'العب', storiesTitle: 'قصص الأنبياء', storiesSub: 'قصص قصيرة من القرآن. اضغط على قصة وسيقرؤها لك نور.',
+      nStories: 'قصص', nPlay: 'العب', voiceTitle: 'صوت الراوي', voiceNote: 'اختر الصوت الأجمل على هذا الجهاز. الأصوات التي تحمل كلمة Natural أو Google تبدو عادة أقرب للإنسان.', voiceNone: 'لا يحتوي هذا الجهاز على صوت لهذه اللغة. جرّب Microsoft Edge على ويندوز أو Chrome على أندرويد.', voiceAuto: 'تلقائي (أفضل اختيار)', storiesTitle: 'قصص الأنبياء', storiesSub: 'قصص قصيرة من القرآن. اضغط على قصة وسيقرؤها لك نور.',
       read: 'اقرأ', page: 'صفحة {i} من {n}', next: 'التالي', back: 'رجوع', end: 'النهاية', learn: 'ماذا نتعلم', finish: 'إنهاء', again: 'اقرأ مرة أخرى', storyDone: 'انتهت القصة! +{n} ⭐', source: 'من القرآن الكريم',
       peace: 'لا نرسم الأنبياء احتراماً لهم. عليهم جميعاً السلام.',
       playTitle: 'العب واجمع', cCatch: 'صيد الكلمات', cCatchD: 'اضغط على الكلمات الساقطة بالترتيب الصحيح', cMemo: 'لعبة الذاكرة', cMemoD: 'اجمع كل صورة مع اسمها',

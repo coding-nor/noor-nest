@@ -1,11 +1,12 @@
 (() => {
 'use strict';
 
-
-const AUTHORS = 'kadem nor el houda';
+/* ---------- edit this line: your name(s) for the credits ---------- */
+const AUTHORS = 'Your Name';
 
 const API = 'https://ummahapi.com/api/quran/surah/';
-
+/* Optional: an EveryAyah folder name for a different reciter (for example a kids-repeat recitation).
+   Leave empty to use the reciter that UmmahAPI returns. If the folder does not exist the app falls back automatically. */
 const KID_VOICE_FOLDER = '';
 
 /* ---------- surahs ---------- */
@@ -787,6 +788,7 @@ function parentsHTML() {
     '<div class="set"><label class="sw">' + esc(t('pMic')) + '<input type="checkbox" data-set="mic"' + (S.mic ? ' checked' : '') + (SR ? '' : ' disabled') + '></label><small>' + esc(t('pMicNote')) + '</small></div>' +
         '<div class="set"><label class="sw">' + esc(t('pMore')) + '<input type="checkbox" data-set="more"' + (S.more ? ' checked' : '') + '></label><small>' + esc(t('pMoreNote')) + '</small></div>' +
     '<div class="set"><label class="sw">' + esc(t('pLang')) + '<select id="lang-sel"><option value="en"' + (S.lang === 'en' ? ' selected' : '') + '>English</option><option value="fr"' + (S.lang === 'fr' ? ' selected' : '') + '>Français</option><option value="ar"' + (S.lang === 'ar' ? ' selected' : '') + '>العربية</option></select></label></div>' +
+    voiceHTML() +
     deedsHTML() +
     accountHTML() +
     '<div class="set"><button class="btn ghost big" data-act="reset">' + esc(t('pReset')) + '</button></div>';
@@ -795,8 +797,11 @@ function parentsHTML() {
 /* ---------- narrator: the phone's own voice reads instructions (never the Arabic phrases) ---------- */
 const TTS = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
 const TTS_LANG = { en: 'en', fr: 'fr', ar: 'ar' };
+const voiceList = lang => { try { return speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(TTS_LANG[lang] || 'en')); } catch (e) { return []; } };
+const savedVoice = () => { try { return JSON.parse(localStorage.getItem('nn_voice') || '{}'); } catch (e) { return {}; } };
 function bestVoice(lang) {
   if (!TTS) return null;
+  const pick = savedVoice()[lang]; if (pick) { const f = voiceList(lang).find(v => v.name === pick); if (f) return f; }
   const vs = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(TTS_LANG[lang] || 'en'));
   if (!vs.length) return null;
   const score = v => { const n = v.name || ''; return (/natural|neural/i.test(n) ? 6 : 0) + (/online/i.test(n) ? 2 : 0) + (/premium|enhanced|siri/i.test(n) ? 4 : 0) + (/google/i.test(n) ? 3 : 0) + (v.localService === false ? 1 : 0) + ((v.lang || '').toLowerCase().startsWith(TTS_LANG[lang] + '-') ? 0.5 : 0); };
@@ -808,7 +813,7 @@ function speak(text) {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text), v = bestVoice(S.lang);
     u.lang = v ? v.lang : (S.lang === 'ar' ? 'ar-SA' : S.lang === 'fr' ? 'fr-FR' : 'en-US'); if (v) u.voice = v;
-    u.rate = S.lang === 'ar' ? .85 : .92; u.pitch = 1.05; u.volume = 1;
+    u.rate = S.lang === 'ar' ? .85 : S.lang === 'fr' ? .88 : .92; u.pitch = 1.05; u.volume = 1;
     speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -1076,6 +1081,12 @@ function funHomeHTML() {
   return '<div class="homefun"><button class="btn small alt' + (S.chest !== todayS() ? ' pulse' : '') + '" data-act="chest">' + esc(ft('homeChest')) + '</button><button class="btn small ghost" data-act="shop">' + esc(ft('homeDress')) + '</button></div>';
 }
 const DEEDS = ['wudu', 'pray', 'help', 'quran', 'kind'], DEED_IC = { wudu: '💧', pray: '🕌', help: '🤝', quran: '📖', kind: '💛' };
+function voiceHTML() {
+  if (!TTS || !FTX()) return '';
+  const vs = voiceList(S.lang), cur = savedVoice()[S.lang] || '';
+  const chips = vs.slice(0, 12).map((v, i) => '<button class="deed' + (cur === v.name ? ' on' : '') + '" data-act="setvoice" data-i="' + i + '">🔊 ' + esc(v.name) + '</button>').join('');
+  return '<div class="set"><b>' + esc(ft('voiceTitle')) + '</b><small>' + esc(vs.length ? ft('voiceNote') : ft('voiceNone')) + '</small>' + (vs.length ? '<div class="deeds"><button class="deed' + (!cur ? ' on' : '') + '" data-act="setvoice" data-i="-1">✨ ' + esc(ft('voiceAuto')) + '</button>' + chips + '</div>' : '') + '</div>';
+}
 function deedsHTML() {
   if (!FTX()) return '';
   const d = S.deeds && S.deeds.d === todayS() ? S.deeds.k : {};
@@ -1094,6 +1105,7 @@ function funClickIn(act, el) {
     case 'shop': showOv(shopHTML()); return true;
     case 'buy': { const it = FC().items.find(x => x.id === el.dataset.i); if (!it || S.own[it.id]) return true; if (avail() < it.cost) { toast(ft('need')); tone(150, .2, 'sawtooth', .05); return true; } S.spent = (S.spent || 0) + it.cost; S.own[it.id] = 1; S.wear[it.cat] = it.id; save(); chime(4); toast(ft('bought')); showOv(shopHTML()); return true; }
     case 'wear': { const it = FC().items.find(x => x.id === el.dataset.i); if (!it || !S.own[it.id]) return true; S.wear[it.cat] = S.wear[it.cat] === it.id ? '' : it.id; save(); showOv(shopHTML()); return true; }
+    case 'setvoice': { const vs = voiceList(S.lang), i = +el.dataset.i, m = savedVoice(); if (i < 0) delete m[S.lang]; else if (vs[i]) m[S.lang] = vs[i].name; try { localStorage.setItem('nn_voice', JSON.stringify(m)); } catch (e) {} const sample = FTX().st.nuh.pages[0]; speak(sample.split('. ')[0] + '.'); render(); return true; }
     case 'storyopen': storyOpen(el.dataset.id); return true;
     case 'storynext': storyNext(); return true;
     case 'storyprev': if (sty && sty.p > 0) { sty.p--; storyRender(); } return true;
